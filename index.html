@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pantry" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Pantry</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- First-run setup: enter the Edge Function URL + app secret once -->
+  <div id="setup" class="setup hidden">
+    <div class="card">
+      <h1>Set up Pantry</h1>
+      <p class="muted">Paste the two values from your setup guide. They're stored only on this device.</p>
+      <label>Function URL
+        <input id="cfg-url" type="url" placeholder="https://xxxx.supabase.co/functions/v1/pantry" autocomplete="off" />
+      </label>
+      <label>App secret
+        <input id="cfg-secret" type="password" placeholder="your APP_SECRET" autocomplete="off" />
+      </label>
+      <button id="cfg-save" class="btn primary">Connect</button>
+      <p id="cfg-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <h1 id="screen-title">Dashboard</h1>
+      <button id="refresh-btn" class="icon-btn" title="Refresh" aria-label="Refresh">⟳</button>
+    </header>
+
+    <main id="screen" class="screen"><!-- rendered by app.js --></main>
+
+    <!-- Quick command bar (in-app voice / typing) -->
+    <div id="cmdbar" class="cmdbar">
+      <button id="mic-btn" class="mic" title="Speak a command" aria-label="Speak a command">🎤</button>
+      <input id="cmd-input" type="text" placeholder="e.g. used up the milk, bought eggs" />
+      <button id="cmd-send" class="btn">Go</button>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">🏠<span>Home</span></button>
+      <button class="tab" data-tab="inventory">📦<span>Inventory</span></button>
+      <button class="tab" data-tab="shopping">🛒<span>Shopping</span></button>
+      <button class="tab" data-tab="items">📋<span>Items</span></button>
+    </nav>
+  </div>
+
+  <!-- Modal host -->
+  <div id="modal-root"></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

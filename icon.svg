@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#16a34a"/>
+  <!-- jar -->
+  <rect x="150" y="150" width="130" height="230" rx="22" fill="#ffffff"/>
+  <rect x="166" y="120" width="98" height="44" rx="14" fill="#dcfce7"/>
+  <rect x="150" y="270" width="130" height="110" rx="0" fill="#86efac"/>
+  <rect x="150" y="358" width="130" height="22" rx="0" fill="#4ade80"/>
+  <!-- shopping bag -->
+  <path d="M300 210 h78 a16 16 0 0 1 16 14 l16 150 a16 16 0 0 1 -16 18 h-94 a16 16 0 0 1 -16 -18 l16 -150 a16 16 0 0 1 16 -14 z" fill="#ffffff"/>
+  <path d="M318 210 v-14 a21 21 0 0 1 42 0 v14" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>
+</svg>
